@@ -32,6 +32,21 @@ function updateNavigation() {
 updateNavigation();
 window.addEventListener('hashchange', updateNavigation);
 
+const copyEmail = document.querySelector('#copy-email');
+if (copyEmail && navigator.clipboard?.writeText) {
+  const address = document.querySelector('#beta-email');
+  const status = document.querySelector('.beta-contact [role="status"]');
+  copyEmail.hidden = false;
+  copyEmail.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(address.textContent);
+      status.textContent = 'Email address copied.';
+    } catch {
+      status.textContent = 'Select the email address above to copy it manually.';
+    }
+  });
+}
+
 // Links still open their original media in browsers without modal support.
 if (home && window.HTMLDialogElement) {
   for (const modal of document.querySelectorAll('dialog')) {

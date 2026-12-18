@@ -75,19 +75,20 @@ nav a { min-height: 44px; white-space: nowrap; position: relative; }
   color: var(--color-bar); border-bottom: .2em solid var(--color-edge); border-radius: var(--radius);
   transform: skew(-10deg); transition: transform var(--dur-short) var(--ease-out); white-space: nowrap;
 }
-.trailer { margin-top: clamp(1.5rem, 2.5vw, 3.25rem); gap: .75em; padding: .94em 2.1em; }
-.trailer svg { fill: currentColor; stroke: none; transform: skew(10deg); width: 1.12em; }
-.trailer::before, .trailer::after {
+.action svg { transform: skew(10deg); }
+.beta-link { margin-top: clamp(1.5rem, 2.5vw, 3.25rem); gap: .65em; padding: .94em 1.45em; }
+.beta-link svg { width: 1.5em; }
+.beta-link path:last-child, .trailer svg { fill: currentColor; stroke: none; }
+.beta-link::before, .beta-link::after {
   content: ""; position: absolute; inset: 0 auto 0 -.56em; width: .32em; background: var(--color-accent);
 }
-.trailer::after { left: -.98em; width: .19em; }
-.release {
-  display: flex; align-items: center; gap: .6em; margin-top: clamp(1rem, 1.55vw, 1.75rem);
-  font: 400 clamp(.8125rem, 1vw, 1.0625rem)/1.4 var(--font-display); letter-spacing: .07em;
+.beta-link::after { left: -.98em; width: .19em; }
+.trailer {
+  display: flex; align-items: center; gap: .6em; min-height: 44px; margin-top: var(--space-sm);
+  font: 400 clamp(.9375rem, 1.15vw, 1.25rem)/1.4 var(--font-display); letter-spacing: .05em;
   color: var(--color-ink); text-transform: uppercase; text-shadow: 0 2px 3px var(--color-shadow);
 }
-.release svg { width: 1.5em; }
-.release path:last-child { fill: currentColor; stroke: none; }
+.trailer svg { width: 1.1em; color: var(--color-accent); }
 
 /* Garage */
 #garage { padding-block: clamp(1rem, 2.1vw, 2.75rem) var(--space-section); }
@@ -158,6 +159,23 @@ nav a { min-height: 44px; white-space: nowrap; position: relative; }
   text-underline-offset: .2em; overflow-wrap: anywhere;
 }
 .document .action { font-size: 1rem; margin-left: var(--space-sm); }
+/* Closed beta */
+#beta {
+  border-top: var(--rule) solid var(--color-line);
+  background: linear-gradient(90deg, var(--color-panel) 49%, transparent 67%),
+    url("assets/truck-3.webp") right 51% / 52% auto no-repeat var(--color-panel);
+}
+#beta .wrap { padding-block: var(--space-section); }
+#beta .intro { width: 49%; }
+#beta .action {
+  justify-self: start; gap: .65em; margin: var(--space-sm) 0 0 var(--space-sm);
+  font-size: clamp(1rem, 1.25vw, 1.25rem);
+}
+.beta-contact { font-size: 1rem; overflow-wrap: anywhere; }
+#beta-email { user-select: all; color: var(--color-ink); }
+#copy-email { padding-inline: var(--space-sm); font-size: .8125rem; vertical-align: middle; }
+.beta-contact [role="status"] { display: block; font-size: var(--text-sm); color: var(--color-muted); }
+
 footer { border-top: var(--rule) solid var(--color-line); background: var(--color-bar); }
 .foot { min-height: 6rem; font-size: 1rem; padding-block: var(--space-lg); color: var(--color-muted); gap: var(--space-md); }
 .foot nav { gap: var(--space-xl); color: var(--color-body); }
@@ -216,7 +234,7 @@ video { width: 100%; aspect-ratio: 9/16; max-height: 90dvh; }
 }
 
 @media (hover: hover) {
-  nav a:hover, .document a:not(.action):hover, .text-link:hover { color: var(--color-light); }
+  nav a:hover, .document a:not(.action):hover, .text-link:hover, .trailer:hover { color: var(--color-light); }
   .support:hover::before { border-color: var(--color-accent); }
   .icon:hover { color: var(--color-accent); border-color: currentColor; }
   .action:hover { transform: skew(-10deg) translateY(-3px); }
@@ -233,7 +251,8 @@ a:active, button:active { opacity: .8; }
   .hero { min-height: 50vw; padding-block: 4vw 6vw; }
   .poster { width: 44%; margin-left: -2.5%; }
   .slogan { font-size: 1.7vw; }
-  .trailer { font-size: 1rem; padding: .85em 1.85em; }
+  .bar nav { gap: var(--space-md); }
+  .beta-link { font-size: 1rem; padding: .85em 1em; }
   .lineup { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-md); margin-inline: 2.5%; }
   .truck { aspect-ratio: 1.2; }
   .truck span { font-size: 1.75vw; padding-bottom: .55em; }
@@ -241,7 +260,7 @@ a:active, button:active { opacity: .8; }
   .intro p { font-size: 1rem; }
   .foot nav { gap: var(--space-md); }
 }
-@media (max-width: 52rem) {
+@media (max-width: 55rem) {
   .bar { min-height: 4.125rem; gap: var(--space-sm); flex-wrap: wrap; }
   .menu { display: inline-grid; background: none; border: 0; }
   .bar nav { width: 100%; gap: var(--space-md); flex-wrap: wrap; padding-block: var(--space-sm); }
@@ -252,6 +271,9 @@ a:active, button:active { opacity: .8; }
     gap: var(--space-sm); border-bottom: 2px solid var(--color-accent);
   }
   .menu[aria-expanded="true"] + nav a { align-self: start; }
+}
+@media (max-width: 52rem) {
+  .beta-link { font-size: min(2.12vw, 1rem); }
   .hero { min-height: 54vw; }
   .stadium { object-position: 48% 50%; }
   .slogan { font-size: 1.85vw; }
@@ -270,8 +292,18 @@ a:active, button:active { opacity: .8; }
   .edge { height: var(--space-xl); }
   .poster { width: min(100%, 29rem); margin: auto; }
   .slogan { margin-top: var(--space-md); font-size: min(4vw, 1.25rem); }
-  .trailer { margin-top: var(--space-lg); font-size: clamp(1rem, 4.45vw, 1.25rem); }
-  .release { font-size: clamp(.75rem, 3.15vw, .875rem); }
+  .beta-link { margin-top: var(--space-lg); font-size: min(4.45vw, 1.25rem); }
+  #beta { background: var(--color-panel); }
+  #beta::before {
+    content: ""; display: block; height: 62vw;
+    background: linear-gradient(0deg, var(--color-panel), transparent 32%),
+      url("assets/truck-3.webp") center 50% / cover;
+  }
+  #beta .wrap { padding-block: var(--space-md) var(--space-xl); }
+  #beta .intro { width: 100%; }
+  #beta .eyebrow { font-size: min(4.25vw, 1rem); }
+  #beta .action { font-size: min(4.65vw, 1.125rem); }
+  #copy-email { padding-left: 0; }
   .heading { font-size: clamp(1.5rem, 6.4vw, 2rem); }
   .lineup { margin-top: var(--space-lg); gap: var(--space-sm); grid-template-columns: repeat(2,minmax(0, 1fr)); margin-inline: 3.5%; }
   .truck { aspect-ratio: .95; transform: skew(-7deg); }

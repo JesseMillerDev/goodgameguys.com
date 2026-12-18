@@ -6,20 +6,20 @@
   <meta name="referrer" content="no-referrer">
   <meta name="theme-color" content="#0c1017">
   <title>Dirtbox Racing | Good Game Guys</title>
-  <meta name="description" content="A top-down dirt racer coming to Android. Watch the trailer, compare six trucks and see the tracks in Dirtbox Racing.">
+  <meta name="description" content="Request access to the Dirtbox Racing closed beta on Android. Watch the trailer, compare six trucks and see the tracks.">
   <link rel="canonical" href="https://goodgameguys.com/">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Good Game Guys">
   <meta property="og:title" content="Dirtbox Racing | Good Game Guys">
-  <meta property="og:description" content="A top-down dirt racer coming to Android. Watch the trailer, compare six trucks and see the tracks in Dirtbox Racing.">
+  <meta property="og:description" content="Request access to the Dirtbox Racing closed beta on Android. Watch the trailer, compare six trucks and see the tracks.">
   <meta property="og:url" content="https://goodgameguys.com/">
   <meta property="og:image" content="https://goodgameguys.com/assets/sandbug.webp">
   <meta property="og:image:alt" content="The orange Sandbug kicking up dirt in a floodlit stadium.">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/icon.png">
   <link rel="stylesheet" href="tokens.css">
-  <link rel="stylesheet" href="site.css">
-  <script defer src="site.js"></script>
+  <link rel="stylesheet" href="site.css?v=beta">
+  <script defer src="site.js?v=beta"></script>
 </head>
 <body id="top">
   <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +36,7 @@
         <a href="#game">The game</a>
         <a href="#garage">Garage</a>
         <a href="#gameplay">Gameplay</a>
+        <a href="#beta">Closed beta</a>
         <a class="support" href="support.html">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14v-2a9 9 0 1 1 18 0v4q0 5-6 5h-2"/><path d="M3 12h4v6H5a2 2 0 0 1-2-2zm18 0h-4v6h2a2 2 0 0 0 2-2z"/></svg>
           Support
@@ -62,14 +63,14 @@
       <div class="poster">
         <h1><img src="assets/logo.png" alt="Dirtbox Racing" width="720" height="215"></h1>
         <p class="slogan">Six trucks. Three laps. <em>No brakes.</em></p>
-        <a class="action trailer" href="assets/teaser.mp4">
+        <a class="action beta-link" href="#beta">
+          <svg viewBox="0 0 28 18" aria-hidden="true"><path d="m7 6-3-5m17 5 3-5" stroke-linecap="round"/><path fill-rule="evenodd" d="M.5 17a13.5 13.5 0 0 1 27 0ZM7 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0Zm11.4 0a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0Z"/></svg>
+          Request beta access
+        </a>
+        <a class="trailer" href="assets/teaser.mp4">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3q0-2 2-1l15 9q2 1 0 2L7 22q-2 1-2-1Z"/></svg>
           Watch trailer
         </a>
-        <p class="release">
-          <svg viewBox="0 0 28 18" aria-hidden="true"><path d="m7 6-3-5m17 5 3-5" stroke-linecap="round"/><path fill-rule="evenodd" d="M.5 17a13.5 13.5 0 0 1 27 0ZM7 12a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0Zm11.4 0a1.3 1.3 0 1 0 2.6 0 1.3 1.3 0 1 0-2.6 0Z"/></svg>
-          Coming soon to Android
-        </p>
       </div>
     </div>
   </section>
@@ -127,6 +128,24 @@
     <a href="assets/08-cups.webp" data-title="Cups" data-note="Enter a scheduled tournament and race through the bracket for a trophy." hidden>
       <img src="assets/08-cups.webp" width="810" height="1440" alt="Cups screenshot" loading="lazy">
     </a></div>
+  </section>
+
+  <section id="beta" aria-labelledby="beta-title" tabindex="-1">
+    <div class="wrap">
+      <div class="intro">
+        <p class="eyebrow">Dirtbox Racing on Android</p>
+        <h2 id="beta-title" class="heading">Closed beta</h2>
+        <p>Want to race before launch? Send your request from the email address you use for Google Play. If we have a spot for you, we’ll send your invite there.</p>
+        <a class="action" href="mailto:jesse.miller9959@gmail.com?subject=Dirtbox%20Racing%20closed%20beta%20request&amp;body=Hi%20Good%20Game%20Guys%2C%0D%0A%0D%0AI'd%20like%20to%20join%20the%20Dirtbox%20Racing%20closed%20beta%20on%20Android.%20Please%20use%20this%20email%20address%20for%20my%20Google%20Play%20invite.%0D%0A%0D%0AThanks!">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m3 6 9 7 9-7"/></svg>
+          Open email draft
+        </a>
+        <p class="beta-contact">Or email <span id="beta-email">jesse.miller9959@gmail.com</span>
+          <button type="button" class="text-link" id="copy-email" hidden>Copy address</button>
+          <span role="status"></span>
+        </p>
+      </div>
+    </div>
   </section>
 </main>
 
